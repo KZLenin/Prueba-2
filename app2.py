@@ -3,13 +3,13 @@ import mysql.connector
 import os
 
 app = Flask(__name__)
-DB_HOST = os.environ.get("DB_HOST", "mysql_secundario")
+DB_HOST = os.environ.get("DB_HOST", "host.docker.internal")
 NODE_NAME = os.environ.get("HOSTNAME", "Nodo_desconocido")
 conexion = mysql.connector.connect(
     host=DB_HOST,
     user="root",
     password="root",
-    database="informacion"
+    database="cine"
 )
 
 @app.route("/")

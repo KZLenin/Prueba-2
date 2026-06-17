@@ -6,6 +6,8 @@
 -- Tiempo de generación: 16-06-2026 a las 23:37:38
 -- Versión del servidor: 8.0.46
 -- Versión de PHP: 8.3.31
+CREATE DATABASE IF NOT EXISTS informacion;
+USE informacion;
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
