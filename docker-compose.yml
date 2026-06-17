@@ -2,31 +2,38 @@ version: "3.8"
 
 services:
   phpmyadmin:
-    image: phpmyadmin:latest
-    container_name:
+    image: phpmyadmin:5.2
+    container_name: phpmyadmin
     ports:
-    volumes:
-      - 
+      - "8080:80"
+    environment:
+      PMA_ARBITRARY: 1
     networks:
-      - 
+      - red
 
   mysql_primario:
-    image:
+    image: mysql:8.0
     container_name: mysql_primario
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_INITDB_SKIP_TZINFO: "1"
     ports:
-    volumes:
-      - 
+      - "3308:3306"
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=cine --bind-address=0.0.0.0
     networks:
-      - 
+      - red
 
   mysql_secundario:
-    image:
-    container_name: mysql_primario
+    image: mysql:8.0
+    container_name: mysql_secundario
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_INITDB_SKIP_TZINFO: "1"
     ports:
-    volumes:
-      - 
+      - "3308:3306"
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=cine --bind-address=0.0.0.0
     networks:
-      - 
+      - red
 
   nginx_balanceador:
     image: nginx:latest
@@ -59,3 +66,7 @@ services:
       - .:/app
     networks:
       - red
+
+networks:
+  red:
+    driver: bridge
