@@ -1,0 +1,61 @@
+version: "3.8"
+
+services:
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name:
+    ports:
+    volumes:
+      - 
+    networks:
+      - 
+
+  mysql_primario:
+    image:
+    container_name: mysql_primario
+    ports:
+    volumes:
+      - 
+    networks:
+      - 
+
+  mysql_secundario:
+    image:
+    container_name: mysql_primario
+    ports:
+    volumes:
+      - 
+    networks:
+      - 
+
+  nginx_balanceador:
+    image: nginx:latest
+    container_name: nginx_balanceador
+    ports:
+      - "80:80"
+    volumes:
+      -./nginx.conf:/etc/nginx/nginx.conf.ro
+    depends_on:
+      - web_nodo1
+      - web_nodo2
+    networks:
+      - red
+  web_nodo1:
+    build: .
+    container_name: web_nodo1
+    environment:
+      - DB_HOST=mysql_primario
+    volumes:
+      - .:/app
+    networks:
+      - red
+    
+  web_nodo2:
+    build: .
+    container_name: web_nodo2
+    environment:
+      - DB_HOST=mysql_secundario
+    volumes:
+      - .:/app
+    networks:
+      - red
